@@ -277,7 +277,7 @@ footer b{color:var(--title);font-weight:600}
         <p class="frase" id="capaFrase"></p>
         <div class="provas" id="provas"></div>
         <div class="botoes">
-          <a href="#destaques" class="btn btn-pri">Ver meus melhores vídeos</a>
+          <a href="#destaques" class="btn btn-pri" id="btnVideos">Ver meus melhores vídeos</a>
           <a href="#contato" class="btn btn-sec">Falar comigo</a>
         </div>
       </div>
@@ -524,6 +524,12 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   /* ---------- 3. destaques ---------- */
+  // sem destaques: some a seção e o link do menu; o botão da capa leva pros nichos
+  if (!D.destaques.length) {
+    $('destaques').hidden = true;
+    var linkDest = document.querySelector('.nav-links a[href="#destaques"]'); if (linkDest) linkDest.hidden = true;
+    $('btnVideos').href = '#nichos'; $('btnVideos').textContent = 'Ver meus vídeos';
+  }
   D.destaques.slice(0, 3).forEach(function (v, i) {
     $('destGrid').appendChild(cardVideo(v, {
       forte: i === 0, auto: i === 0,
@@ -724,11 +730,10 @@ var DADOS = {
   // Seus 3 MELHORES vídeos (não os mais recentes). O primeiro é o mais forte.
   // titulo: curto | nicho | formato: ADS, review, unboxing, tutorial ou nativo
   // video: arquivo .mp4 | capa: imagem opcional antes de tocar | res: resultado real, ex. "116 vendas" (vazio = sem selo)
-  destaques: [
-    { titulo: "", nicho: "", formato: "", video: "midia/destaques/1.mp4", capa: "", res: "" },
-    { titulo: "", nicho: "", formato: "", video: "midia/destaques/2.mp4", capa: "", res: "" },
-    { titulo: "", nicho: "", formato: "", video: "midia/destaques/3.mp4", capa: "", res: "" }
-  ],
+  // Para voltar a mostrar, use este modelo (3 itens):
+  // { titulo: "", nicho: "", formato: "", video: "midia/destaques/1.mp4", capa: "", res: "" },
+  // Vazio [] = a seção Destaques não aparece.
+  destaques: [],
 
   // Nichos: um bloco por nicho, mínimo 3 vídeos cada. Coloque os arquivos em midia/nichos/NOME-DO-NICHO/
   // O link pra mandar nas plataformas é: seu-site/?c=beleza (troque pelo nome do nicho)
