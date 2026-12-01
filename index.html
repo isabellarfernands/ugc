@@ -248,11 +248,11 @@ footer b{color:var(--title);font-weight:600}
   .faixa-track .dup{display:none}
 }
 
-/* ===== PALETA EM TESTE (rosa + oliva). Para voltar ao Básico, apague este bloco ===== */
+/* ===== PALETA EM TESTE (sálvia + oliva, com contraste em verde-escuro e rosa). Para voltar ao Básico, apague este bloco ===== */
 :root{
-  --bg:#F7F2E8; --alt:#F9CDD5; --line:#E2D6C6;
+  --bg:#F7F2E8; --alt:#E4E8D4; --line:#E2D6C6;
   --title:#3F4930; --text:#2F3326; --muted:#5E5749;
-  --roxo:#7A8450; --lavanda:#F9CDD5;
+  --roxo:#7A8450; --lavanda:#E4E8D4;
 }
 .alt{--lavanda:#F7F2E8}
 .tag{color:#3F4930}
@@ -265,19 +265,38 @@ footer b{color:var(--title);font-weight:600}
 .res{background:#3F4930}
 .forte .vbox{outline-color:#7A8450}
 .selo{background:#FFFDF8;border-color:#B8AA9A}
-.selo .meio{background:#F9CDD5;color:#3F4930}
+.selo .meio{background:#E4E8D4;color:#3F4930}
 .selo text{fill:#3F4930}
 .faixa-track span{color:#B8AA9A}
 .ph{background:repeating-linear-gradient(135deg,#F3ECDF 0 12px,#E9DFCF 12px 24px);border-color:#B8AA9A}
-.alt .ph{background:repeating-linear-gradient(135deg,#FBE0E5 0 12px,#F3C3CC 12px 24px);border-color:#DFA8B4}
+.alt .ph{background:repeating-linear-gradient(135deg,#EDF0E2 0 12px,#DCE1C8 12px 24px);border-color:#A9B08A}
 .ph svg{color:#7A8450}
 .gap{background:repeating-linear-gradient(135deg,#F3ECDF 0 8px,#E9DFCF 8px 16px);border-color:#B8AA9A}
 .form{background:#FFFDF8}
 .duvidas div{border-top-color:#DFA8B4}
 .campos input:focus{outline-color:#7A8450}
 .vinfo .vazio{color:#8C8070}
-#nichos{background:var(--bg);--lavanda:#F9CDD5}
+#nichos{background:var(--bg);--lavanda:#E4E8D4}
 #nichos .ph{background:repeating-linear-gradient(135deg,#F3ECDF 0 12px,#E9DFCF 12px 24px);border-color:#B8AA9A}
+/* contraste: faixa de marcas e Contato em verde-escuro, destaques em rosa queimado */
+.selo .meio{background:#DFA8B4;color:#3F4930}
+.zap{background:#DFA8B4;color:#3F4930}
+.faixa{background:#3F4930;border-color:#3F4930}
+.faixa-track span{color:#DFA8B4}
+.faixa-track img{filter:brightness(0) invert(1);opacity:.85}
+.faixa .ph{background:repeating-linear-gradient(135deg,#4A5539 0 12px,#434D33 12px 24px);border-color:#7A8450;color:#E4E8D4}
+.faixa .ph b{color:#F7F2E8}
+.faixa .ph svg{color:#DFA8B4}
+#contato{background:#3F4930;color:#F7F2E8;--lavanda:#DFA8B4}
+#contato .tag{color:#3F4930}
+#contato h2,#contato .duvidas h3{color:#F7F2E8}
+#contato .sub,#contato .duvidas p{color:#D9D4C4}
+#contato .btn-pri{background:#DFA8B4;color:#3F4930}
+#contato .btn-pri:hover{background:#E8BAC4}
+#contato .btn-sec{background:transparent;color:#F7F2E8;border-color:#7A8450}
+#contato .btn-sec:hover{border-color:#F7F2E8}
+#contato .duvidas div{border-top-color:#DFA8B4}
+#contato .form{color:#2F3326}
 /* ===== fim da paleta em teste ===== */
 </style>
 </head>
