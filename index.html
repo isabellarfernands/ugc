@@ -574,7 +574,7 @@ document.addEventListener('DOMContentLoaded', function () {
   /* ---------- faixa de marcas ---------- */
   var marcasOk = D.marcas.filter(function (m) { return m.nome || m.logo; });
   if (!marcasOk.length) {
-    $('faixa').innerHTML = ph('marca', 'Faixa das marcas que você já atendeu: escreva os nomes em <b>DADOS.marcas</b> (ou coloque os logos em <b>midia/logos</b>)');
+    $('faixa').hidden = true; // sem marcas, a faixa não aparece
   } else {
     var itens = marcasOk.map(function (m) { return m.logo ? '<img src="' + esc(m.logo) + '" alt="' + esc(m.nome) + '">' : '<span>' + esc(m.nome) + '</span>'; }).join('');
     var bloco = itens; while ((bloco.match(/<(span|img)/g) || []).length < 8) bloco += itens; // repete pra preencher a faixa
@@ -670,6 +670,13 @@ document.addEventListener('DOMContentLoaded', function () {
       (e.texto ? '<blockquote>“' + esc(e.texto) + '”</blockquote>' : '') +
       '<div class="quem"><b>' + esc(e.marca) + '</b><span>' + esc(e.detalhe) + '</span></div></div>';
   }).join('');
+  // sem depoimentos reais: some a área dos cards; sem marcas também: some a seção e o link do menu
+  var temElogio = D.elogios.some(function (e) { return e.texto || e.print; });
+  if (!temElogio) $('depGrid').hidden = true;
+  if (!temElogio && !marcasOk.length) {
+    $('marcas').hidden = true;
+    var linkMarcas = document.querySelector('.nav-links a[href="#marcas"]'); if (linkMarcas) linkMarcas.hidden = true;
+  }
   $('marcasLista').innerHTML = marcasOk.length
     ? marcasOk.map(function (m) { return '<span>' + esc(m.nome) + '</span>'; }).join('')
     : '<span class="vazio">Escreva aqui as marcas que você já atendeu (DADOS.marcas)</span>';
@@ -826,11 +833,9 @@ var DADOS = {
 
   // Depoimentos REAIS de marcas (nunca invente). texto: a frase | marca: nome | detalhe: contexto (ex.: "campanha de lançamento")
   // print: opcional, imagem do print, ex. "midia/print-marca.jpg". Vazio = espaço "cole aqui".
-  elogios: [
-    { texto: "", marca: "", detalhe: "", print: "" },
-    { texto: "", marca: "", detalhe: "", print: "" },
-    { texto: "", marca: "", detalhe: "", print: "" }
-  ],
+  // Modelo (até 3): { texto: "frase real da marca", marca: "Nome", detalhe: "contexto", print: "" },
+  // Vazio [] e sem marcas = a seção "O que as marcas falam" não aparece.
+  elogios: [],
 
   // Marcas que você já atendeu. logo é opcional, ex. { nome: "Marca X", logo: "midia/logos/marca-x.png" }
   marcas: [
